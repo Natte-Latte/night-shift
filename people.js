@@ -16,7 +16,7 @@ class Brush { // a tiny painter: fill a shape, then shade inside it
   sweep(x0, y0, x1, y1, w, c, a = 1) { const g = this.g, l = Math.hypot(x1 - x0, y1 - y0); g.save(); g.globalAlpha *= a; g.translate(x0, y0); g.rotate(Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2); g.drawImage(Grain('lin', c), -w / 2, 0, w, l); g.restore(); }
   dab(x, y, rx, ry, c, a = 1, r = 0) { const g = this.g; g.save(); g.globalAlpha *= a; g.translate(x, y); g.rotate(r); g.drawImage(Grain('rad', c), -rx, -ry, rx * 2, ry * 2); g.restore(); }
   line(d, c, w, a = 1) { const g = this.g; g.save(); g.globalAlpha *= a; g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(this.path(d)); g.restore(); }
-  oval(x, y, rx, ry, c, r = 0) { const g = this.g; g.beginPath(); g.ellipse(x, y, rx, ry, r, 0, TAU); g.fillStyle = c; g.fill(); }
+  oval(x, y, rx, ry, c, r = 0) { if (typeof r === 'function') { const p = new Path2D(); p.ellipse(x, y, rx, ry, 0, 0, TAU); return this.fill(p, c, r); } const g = this.g; g.beginPath(); g.ellipse(x, y, rx, ry, r, 0, TAU); g.fillStyle = c; g.fill(); }
 }
 // Skin, in lamplight and in shade
 const SKIN = { pale: ['#f0bf9a', '#a2664f', '#ffe0bd'], rose: ['#e3a37c', '#8d5340', '#ffd0a4'], tan: ['#cc8a5e', '#774431', '#f2b888'], olive: ['#d29a68', '#7b4a34', '#f6c792'], brown: ['#985c40', '#512f2a', '#cf8c62'], deep: ['#6f4034', '#372224', '#ab6c50'] };

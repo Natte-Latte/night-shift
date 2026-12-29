@@ -35,3 +35,40 @@ h1 { font: 58px/.95 "Oleo Script"; } h2 { font: 28px/1.05 "Oleo Script"; } h3 { 
 @media (orientation: landscape) and (max-height: 560px) { #panel { left: auto; margin: 0; width: min(54vw, 460px); max-height: 86%; } #cook h2 { font-size: 21px; } #cook { left: auto; margin: 0; width: min(47vw, 370px); gap: 8px; } #ln { min-height: 80px; } #panel.talk { left: 50%; top: 0; width: auto; max-height: none; justify-content: center; background: #150d20; padding: 44px calc(var(--r) + 20px) calc(var(--b) + 14px) 22px; } #panel.talk .say { font-size: 20px; } #panel.talk .col .btn { padding: 8px 16px; font-size: 17px; } .home { justify-content: center; background: linear-gradient(90deg, rgba(18, 9, 30, .88), transparent 78%); } .home > * { margin: 0; } .home h1 { font-size: 60px; } #dock { flex-direction: row; align-items: flex-end; justify-content: space-between; } #dock nav { width: 280px; margin: 0; } .tk { width: 112px; } .tk canvas { height: 40px; width: 59px; } .tk em { padding: 5px 4px; margin-top: 3px; } #goal { top: calc(var(--t) + 46px); max-width: 300px; } #toast { top: calc(var(--t) + 10px); } }
 @media (max-width: 350px) { .btn { font-size: 16px; } #cook h2 { font-size: 22px; } .dishes button { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { #toast div, #panel, #cook { animation: none; } }
+#mini { position: fixed; left: calc(var(--l) + 10px); right: calc(var(--r) + 10px); bottom: calc(var(--b) + 10px); max-width: 540px; margin: 0 auto; background: rgba(26, 16, 38, .96); color: var(--cream); border-radius: 14px; box-shadow: 0 10px 34px rgba(6, 2, 16, .6), inset 0 0 0 1px rgba(240, 201, 135, .22); padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; z-index: 2; }
+#mini[hidden] { display: none; }
+#mini h2 { color: #f0c987; font-size: 21px; }
+#mini p { font-size: 16px; line-height: 1.3; }
+#mini p i { color: #f0c987; }
+#mini .x { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#mini .x .btn { padding: 8px 4px; font-size: 16px; min-height: 44px; background: none; color: var(--cream); box-shadow: inset 0 0 0 1.5px rgba(251, 243, 224, .5); }
+#mdots { display: flex; gap: 5px; }
+#mdots u { width: 10px; height: 10px; border-radius: 50%; background: rgba(251, 243, 224, .25); }
+#mdots .f { background: #f0c987; }
+.chap { background: rgba(255, 243, 220, .06); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 0 0 1px rgba(240, 201, 135, .2); }
+.chap small { color: #f0c987; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; font-weight: 800; }
+.chap h3 { font-family: "Oleo Script", serif; font-size: 30px; font-weight: 400; color: #fbf3e0; line-height: 1.05; }
+.goals { list-style: none; display: flex; flex-direction: column; gap: 7px; padding: 0; margin: 0; }
+.goals li { font-size: 17px; padding-left: 30px; position: relative; color: #e8dccb; line-height: 1.25; }
+.goals li::before { content: ''; position: absolute; left: 2px; top: 2px; width: 17px; height: 17px; border-radius: 5px; box-shadow: inset 0 0 0 2px #cbb8ca; }
+.goals li.y { color: #9fd4a8; }
+.goals li.y::before { background: #6fbf7f; box-shadow: none; }
+.goals li.y::after { content: ''; position: absolute; left: 7px; top: 4px; width: 5px; height: 10px; border: solid #142a18; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.hint { font-style: italic; color: #cbb8ca; font-size: 16px !important; }
+h3.sub { font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color: #f0c987; margin-top: 6px; }
+.photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.photos canvas { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 6px 16px rgba(0, 0, 0, .45); }
+.photos figure { margin: 0; }
+.photos figure:nth-child(odd) { transform: rotate(-1.2deg); }
+.photos figure:nth-child(even) { transform: rotate(1.4deg); }
+.toc { padding-left: 24px; margin: 0; display: flex; flex-direction: column; gap: 4px; color: #8f7f99; font-size: 16px; }
+.toc .y { color: #cbb8ca; }
+.toc .now { color: #f0c987; font-weight: 800; }
+.recs { display: flex; flex-direction: column; gap: 12px; }
+.recs .row { grid-template-columns: 74px 1fr; }
+.dishes button.on { box-shadow: inset 0 0 0 2px #ff9ab8; }
+.news2 h3 { font-family: "Oleo Script", serif; font-weight: 400; font-size: 24px; color: #f0c987; }
+.news2 ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.3; }
+.dotnew { position: relative; }
+.dotnew::after { content: ''; position: absolute; top: 8px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: #ff9ab8; }
+@media (orientation: landscape) and (max-height: 560px) { #mini { left: auto; margin: 0; width: min(47vw, 380px); } }
