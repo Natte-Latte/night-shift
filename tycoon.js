@@ -1,6 +1,6 @@
 // Prices, things to buy, and small goals
 const FOOD = { // price, cost to learn
-  coffee: [6, 0], pie: [9, 0], melt: [14, 60], cream: [18, 160], eggs: [24, 380], fries: [32, 800], soup: [42, 1600], cakes: [56, 3200], burger: [75, 6000], shake: [95, 11000], gumbo: [70, 9000] }, FOODS = Object.keys(FOOD), TOP = 5;
+  coffee: [6, 0], pie: [9, 0], melt: [14, 60], cream: [18, 160], eggs: [24, 380], fries: [32, 800], soup: [42, 1600], toast: [30, 99999], cakes: [56, 3200], burger: [75, 6000], shake: [95, 11000], gumbo: [70, 9000] }, FOODS = Object.keys(FOOD), TOP = 5;
 const price = id => Math.round(FOOD[id][0] * (1 + .5 * ((S.level[id] || 1) - 1))), better = id => Math.round((40 + FOOD[id][1] * .45 + FOOD[id][0] * 6) * 1.9 ** ((S.level[id] || 1) - 1)), teach = id => 60 + FOOD[id][0] * 26;
 const ROOMS = [ // seats, and where the price tag hangs
   ['mid', 'The two middle booths', 180, [11, 12, 13, 14], [-20, 690, 1], 'More places to sit, by the window.'], ['ends', 'The rest of the counter', 520, [0, 1, 5, 6], [380, 905, 0], 'Room for one more guest at a time.'], ['nook', 'The clock corner', 1500, [15, 16, 17], [440, 690, 1], 'A corner to be left alone in.'], ['lounge', 'The quiet end', 4800, [7, 8, 9, 10], [-960, 690, 1], 'Four seats by the jukebox, and one more guest.']], START = [2, 3, 4];
