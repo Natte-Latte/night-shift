@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Night Shift</title>
+<meta name="claude:search" content="game, diner, cooking, cozy, tycoon, New York, night, rain">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="A slow, cozy all-night diner. Cook by hand, serve the people who wander in, and make the room your own.">
+<meta name="theme-color" content="#1a0f2c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden><button id="menu" data-a="home" aria-label="Menu"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2h18M1 7h18M1 12h18"/></svg><span id="time"></span></button><b id="cash"></b></div>
+<button id="goal" data-a="goals" hidden></button>
+<button id="gl" class="edge" data-a="look -1" aria-label="Look left" hidden></button><button id="gr" class="edge" data-a="look 1" aria-label="Look right" hidden></button>
+<div id="toast" aria-live="polite"></div>
+<div id="dock" hidden><div id="tickets"></div><nav><button data-a="shop"></button><button data-a="book"></button><button data-a="naps"></button><button data-a="radio"></button></nav></div>
+<div id="panel" hidden></div>
+<div id="cook" hidden><div><h2></h2><p></p></div><span id="dots"></span><button class="btn lite" data-a="uncook">Later</button></div>
+<div id="sheet" hidden></div>
+<script src="people.js?v=3"></script><script src="more-people.js?v=3"></script><script src="story.js?v=3"></script><script src="more-story.js?v=3"></script><script src="cast.js?v=3"></script><script src="tycoon.js?v=3"></script><script src="scene.js?v=3"></script><script src="kitchen.js?v=3"></script><script src="sound.js?v=3"></script><script src="game.js?v=3"></script>
+</body>
+</html>
