@@ -20,4 +20,5 @@ const CHANGES = [
   ['Round five', ['Carla toast: when Sal finds a new home for his sixty-year-old sourdough, he brings you a loaf. Slice it, toast it, butter it, honey it.']],
   ['Round six', ['The jukebox opens a record list when you tap it.', 'Three new records to collect from the regulars: Ray\'s bossa nova, June\'s music box, and Birdie\'s trumpet. Each one is its own kind of music.']],
   ['Round seven', ['Seasons: every twelve nights the year turns. Fall leaves, winter lights and a wreath on the door, spring blossoms, summer bunting, and more snow in winter.', 'Eight new odd nights: a proposal, a lost tourist, a toy piano, a snow globe, a pigeon with manners, and more.']],
-  ['No more napkins', ['The napkins are gone. What people tell you goes in the Ledger instead.', 'When you know something that would matter to someone, they get a talk bubble. Tap Talk and you will tell them yourself.']]];
+  ['No more napkins', ['The napkins are gone. What people tell you goes in the Ledger instead.', 'When you know something that would matter to someone, they get a talk bubble. Tap Talk and you will tell them yourself.']],
+  ['Turning around', ['You now stand in the middle of the diner and turn. The room goes all the way around you in a circle, so you can keep turning in either direction and come back to where you started.']]];
