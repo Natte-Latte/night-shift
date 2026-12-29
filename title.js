@@ -1,3 +1,5 @@
+// If something breaks, say so on screen instead of going quiet, so it can be reported
+{ let n = 0; addEventListener('error', e => { if (n++ > 3) return; const m = `${e.message || 'error'} (${String(e.filename || '').split('/').pop()}:${e.lineno || 0}:${e.colno || 0})`; let el = document.getElementById('err'); if (!el) { el = document.createElement('div'); el.id = 'err'; el.className = 'sr'; document.body.append(el); } el.textContent += ' ' + m; try { toast('Something went wrong: ' + m, 'r'); } catch { } }); }
 // The front of the diner, from across the street, in the rain. The sign buzzes. Somebody's inside.
 const Title = (() => {
   let bg = null, signs = [], drops = [], rip = [], t = 0, key = '';
