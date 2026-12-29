@@ -72,3 +72,11 @@ h3.sub { font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color
 .dotnew { position: relative; }
 .dotnew::after { content: ''; position: absolute; top: 8px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: #ff9ab8; }
 @media (orientation: landscape) and (max-height: 560px) { #mini { left: auto; margin: 0; width: min(47vw, 380px); } }
+.coll { display: flex; flex-direction: column; gap: 8px; }
+.cl { position: relative; background: rgba(255, 243, 220, .06); border-radius: 10px; padding: 10px 12px 14px; overflow: hidden; }
+.cl > div { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; position: relative; }
+.cl span { color: #cbb8ca; white-space: nowrap; }
+.cl i { position: absolute; left: 0; bottom: 0; height: 4px; background: #f0c987; border-radius: 0 3px 3px 0; }
+.cl.y i { background: #6fbf7f; }
+.cl.y b { color: #9fd4a8; }
+.tabs .btn { padding-left: 4px; padding-right: 4px; }
