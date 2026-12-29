@@ -80,3 +80,11 @@ h3.sub { font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color
 .cl.y i { background: #6fbf7f; }
 .cl.y b { color: #9fd4a8; }
 .tabs .btn { padding-left: 4px; padding-right: 4px; }
+.paints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px; border-radius: 12px; border: 0; background: rgba(255, 243, 220, .07); color: var(--cream); font: inherit; text-align: left; min-height: 44px; cursor: pointer; }
+.pt b { font-size: 15px; line-height: 1.15; }
+.pt small { font-size: 13px; color: #cbb8ca; }
+.pt.on { box-shadow: inset 0 0 0 2px #f0c987; }
+.pt:disabled { opacity: .45; }
+.sw { display: flex; gap: 3px; }
+.sw i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .25); }
