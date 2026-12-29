@@ -3,7 +3,7 @@
 // The front of the diner, from across the street, in the rain. The sign buzzes. Somebody's inside.
 const Title = (() => {
   let bg = null, signs = [], drops = [], rip = [], t = 0, key = '';
-  const lay = (W, H) => { const L = W > H * 1.2, u = L ? Math.min(W / 760, H / 470) : Math.min(W / 400, H / 760), gy = L ? H * .86 : H * .66; return { L, u, gy, cx: L ? W * .34 : W / 2 }; };
+  const lay = (W, H) => { const L = W > H * 1.2 && H <= 560, u = L ? Math.min(W / 760, H / 700) : Math.min(W / 400, H / 760, W / 400), gy = L ? H * .86 : H * .66; return { L, u, gy, cx: L ? W * .34 : W / 2 }; };
   function paint(W, H) { const { u, gy, cx, L } = lay(W, H), q = cv(W * D, H * D), g = q.getContext('2d'), b = new Brush(g); g.scale(D, D);
     const sky = g.createLinearGradient(0, 0, 0, gy); sky.addColorStop(0, '#0c0a24'); sky.addColorStop(1, '#2a1a44'); g.fillStyle = sky; g.fillRect(0, 0, W, gy); b.dab(W * .8, H * .08, 70 * u, 70 * u, '#f4ead6', .16); b.oval(W * .8, H * .08, 22 * u, 22 * u, '#e8e0cc'); b.dab(W * .8, H * .1, 130 * u, 40 * u, '#2a1a44', .7);
     const r = rng(7); for (let x = -20; x < W; x += (40 + r() * 50) * u) { const w = (50 + r() * 60) * u, h = (160 + r() * 260) * u; g.fillStyle = '#16122e'; g.fillRect(x, gy - h - 260 * u, w, h + 260 * u); for (let k = 0; k < 10; k++) if (r() < .35) { g.fillStyle = r() < .5 ? '#f0c06a' : '#c88a4a'; g.globalAlpha = .5; g.fillRect(x + 6 * u + r() * (w - 16 * u), gy - h - 250 * u + r() * h * .8, 6 * u, 8 * u); g.globalAlpha = 1; } }
@@ -24,8 +24,8 @@ const Title = (() => {
   function sign(W, H, on, part) { const { u, gy, cx } = lay(W, H), q = cv(W * D, H * D), g = q.getContext('2d'); g.scale(D, D); const ly = gy - 420 * u, f = Math.round(74 * u);
     const glow = (txt, x, y, font, col, core, al = 'center', i0, i1) => { g.font = font; g.textAlign = al; g.textBaseline = 'middle'; if (on) { g.save(); g.shadowColor = col; for (const [bl, a] of [[28 * u, .9], [12 * u, 1]]) { g.shadowBlur = bl; g.globalAlpha = a; g.fillStyle = col; g.fillText(txt, x, y); } g.restore(); g.fillStyle = core; g.fillText(txt, x, y); } else { g.fillStyle = 'rgba(80,40,60,.9)'; g.fillText(txt, x, y); g.strokeStyle = 'rgba(160,110,130,.35)'; g.lineWidth = 1.2; g.strokeText(txt, x, y); } };
     if (part === 'main') glow('Night Shift', cx, ly - 6 * u, `${f}px "Oleo Script", serif`, '#ff3a6a', '#ffe0ea');
-    if (part === 'sub') glow('DINER  ·  OPEN ALL NIGHT', cx, ly + 44 * u, `800 ${Math.round(17 * u)}px "Alegreya Sans", sans-serif`, '#3ad8d0', '#e0fffc');
-    if (part === 'open') { const x = cx + 136 * u, y = gy - 106 * u; g.fillStyle = '#1a0c14'; g.fillRect(x - 40 * u, y - 18 * u, 80 * u, 36 * u); glow('OPEN', x, y, `800 ${Math.round(22 * u)}px "Alegreya Sans", sans-serif`, '#ff4a3a', '#ffe8d8'); }
+    if (part === 'sub') glow('DINER  ·  OPEN ALL NIGHT', cx, ly + 44 * u, `700 ${Math.round(17 * u)}px "Alegreya Sans", sans-serif`, '#3ad8d0', '#e0fffc');
+    if (part === 'open') { const x = cx + 136 * u, y = gy - 106 * u; g.fillStyle = '#1a0c14'; g.fillRect(x - 40 * u, y - 18 * u, 80 * u, 36 * u); glow('OPEN', x, y, `700 ${Math.round(22 * u)}px "Alegreya Sans", sans-serif`, '#ff4a3a', '#ffe8d8'); }
     return q; }
   function draw(g, W, H, dt) { t += dt; const k = W + 'x' + H + 'x' + D + ':' + (S.met || []).length + (S.started ? 1 : 0); if (k !== key) { key = k; bg = paint(W, H); signs = ['main', 'sub', 'open'].map(p => [sign(W, H, 1, p), sign(W, H, 0, p)]); drops = Array.from({ length: Math.round(W * H / 3000) }, () => [Math.random() * W, Math.random() * H, .6 + Math.random() * .8]); }
     const { u, gy, cx } = lay(W, H); g.drawImage(bg, 0, 0, W, H);
